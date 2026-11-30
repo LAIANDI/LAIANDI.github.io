@@ -1,7 +1,7 @@
 /* ===== 首页顶部图 ===== */
 @media (max-width: 768px) {
   #page-header.full_page {
-    background-position: 28% center;
+    background-position: 100% center;
   }
 }
 
