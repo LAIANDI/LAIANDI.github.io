@@ -1,0 +1,128 @@
+/* ===== 代码块样式 ===== */
+.container figure.highlight {
+  margin: 22px 0;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  background: #0d1117;
+  box-shadow: 0 10px 30px rgba(7, 17, 27, .12);
+}
+
+.container figure.highlight .highlight-tools {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px 0 14px;
+  background: #161b22;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  color: #8b949e;
+}
+
+.container figure.highlight .highlight-tools .code-lang {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  color: #8b949e;
+}
+
+.container figure.highlight .highlight-tools .code-lang::before {
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #49b1f5;
+  box-shadow: 0 0 0 3px rgba(73, 177, 245, .15);
+  content: "";
+}
+
+.container figure.highlight .highlight-tools > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.container figure.highlight .highlight-tools > i:hover {
+  color: #e6edf3;
+  background: rgba(255, 255, 255, .07);
+}
+
+.container figure.highlight .highlight-tools .expand {
+  display: none;
+}
+
+.container figure.highlight table {
+  border: 0;
+}
+
+.container figure.highlight td {
+  border: 0;
+}
+
+.container figure.highlight .gutter {
+  padding: 12px 0 14px 14px;
+  background: transparent !important;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+}
+
+.container figure.highlight .gutter pre,
+.container figure.highlight .gutter .line {
+  background: transparent;
+  color: #4b5563;
+}
+
+.container figure.highlight .code {
+  background: transparent;
+}
+
+.container figure.highlight .code pre {
+  padding: 12px 18px 14px 16px;
+  background: transparent;
+}
+
+.container figure.highlight pre,
+.container figure.highlight code {
+  font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.container figure.highlight .gutter .line {
+  font-size: 13.5px;
+}
+
+.container figure.highlight pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.container figure.highlight pre::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #30363d;
+}
+
+@media (max-width: 768px) {
+  .container figure.highlight .highlight-tools {
+    height: 32px;
+    min-height: 32px;
+  }
+
+  .container figure.highlight pre,
+  .container figure.highlight code,
+  .container figure.highlight .gutter .line {
+    font-size: 12.5px;
+  }
+
+  .container figure.highlight .code pre {
+    padding: 10px 12px 12px;
+  }
+
+  .container figure.highlight .gutter {
+    padding: 10px 0 12px 10px;
+  }
+}
