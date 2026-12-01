@@ -1,7 +1,7 @@
 /* ===== 首页顶部图 ===== */
 @media (max-width: 768px) {
   #page-header.full_page {
-    background-image: url('/img/index-banner-mobile.jpg') !important;
+    background-image: url('/img/index-banner-mobile.jpg?v=2') !important;
     background-position: center center;
   }
   #page-header.full_page #site-info {
