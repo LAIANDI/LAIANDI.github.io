@@ -7,5 +7,13 @@
   #page-header.full_page #site-info {
     top: 20%;
   }
+  #page-header.full_page #site-title {
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .8), 0 2px 8px rgba(72, 35, 45, .55);
+  }
+  #page-header.full_page #site_social_icons .social-icon i {
+    color: #fff !important;
+    text-shadow: 0 0 9px rgba(255, 255, 255, .75), 0 2px 6px rgba(72, 35, 45, .5);
+  }
 }
 
