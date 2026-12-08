@@ -39,7 +39,7 @@
       const card = document.createElement("a");
       card.className = "home-category-card";
       card.href = link.getAttribute("href") || "#";
-      card.style.backgroundImage = `url('${covers[name] || "/img/2.png"}')`;
+      card.style.backgroundImage = `url('${covers[name.toLowerCase()] || "/img/2.png"}')`;
 
       const info = document.createElement("span");
       info.className = "home-category-info";
