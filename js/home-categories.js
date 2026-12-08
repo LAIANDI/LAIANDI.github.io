@@ -68,6 +68,11 @@
     const featured = items.filter(item => item.querySelector(".article-title .sticky"));
     const chosen = featured.length ? featured : items.slice(0, 6);
 
+    const pinned = chosen.find(item =>
+      item.querySelector(".article-title")?.getAttribute("href")?.includes("cve-2021-3156")
+    );
+    if (pinned) pinned.parentNode.prepend(pinned);
+
     for (const item of items) {
       if (!chosen.includes(item)) item.remove();
     }
