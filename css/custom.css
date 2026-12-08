@@ -19,7 +19,9 @@
 
 /* ===== 首页分类导航与推荐 ===== */
 .home-categories {
-  margin: 0 0 20px;
+  width: calc(100% - 30px);
+  max-width: 1170px;
+  margin: 30px auto 0;
   padding: 20px 22px;
   border-radius: 12px;
   background: rgba(255, 255, 255, .94);
@@ -128,7 +130,9 @@
 
 @media (max-width: 768px) {
   .home-categories {
-    margin-bottom: 16px;
+    width: calc(100% - 10px);
+    max-width: none;
+    margin: 20px auto 0;
     padding: 16px;
   }
 
