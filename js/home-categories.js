@@ -12,7 +12,7 @@
     return head;
   };
 
-  const buildCategories = (layout, categoryList) => {
+  const buildCategories = (recent, categoryList) => {
     const links = Array.from(categoryList.querySelectorAll("a.card-category-list-link"));
     if (!links.length) return;
 
@@ -58,7 +58,7 @@
     }
 
     section.appendChild(grid);
-    layout.parentNode.insertBefore(section, layout);
+    recent.insertBefore(section, recent.firstChild);
   };
 
   const buildFeatured = recent => {
@@ -87,11 +87,10 @@
   const init = () => {
     const isHome = location.pathname === "/" || location.pathname === "/index.html";
     const recent = document.getElementById("recent-posts");
-    const layout = document.getElementById("content-inner");
-    if (!isHome || !recent || !layout || document.querySelector(".home-categories")) return;
+    if (!isHome || !recent || recent.querySelector(".home-categories")) return;
 
     const categoryList = document.getElementById("aside-cat-list");
-    if (categoryList) buildCategories(layout, categoryList);
+    if (categoryList) buildCategories(recent, categoryList);
     buildFeatured(recent);
   };
 

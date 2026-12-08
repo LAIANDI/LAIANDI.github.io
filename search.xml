@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>博客更新：首页分类、推荐阅读与菜单扩充</title>
+      <link href="/2026/12/09/blog-update-2026-12/"/>
+      <url>/2026/12/09/blog-update-2026-12/</url>
+      
+        <content type="html"><![CDATA[<p>最近给博客做了一轮比较大的整理，主要集中在首页结构、视觉细节和内容归档。这篇文章简单记录一下改了什么，也方便以后回看。</p><h2 id="首页不再是一整面文章墙"><a href="#首页不再是一整面文章墙" class="headerlink" title="首页不再是一整面文章墙"></a>首页不再是一整面文章墙</h2><p>之前首页会按时间平铺最新文章，文章一多就显得很长。现在首页改成两段：</p><ul><li><strong>分类导航</strong>：用带封面的卡片展示各个分类和文章数，点进去就是对应的分类页；</li><li><strong>推荐阅读</strong>：只展示标记了置顶的文章，普通文章不再直接铺在首页。</li></ul><p><img src="/img/blog/2026-12-home.jpg" alt="首页分类卡片"></p><p>桌面端分类卡片是两列，最后一张会自动横跨整行；手机端改成单列大卡片，避免文字和封面挤在一起。首页的分页入口也一并隐藏了，想按时间浏览可以从「归档」进入。</p><h2 id="视觉上的一些调整"><a href="#视觉上的一些调整" class="headerlink" title="视觉上的一些调整"></a>视觉上的一些调整</h2><ul><li>页面背景换成了粉色系壁纸，内容卡片保持白底，阅读区域不会太花；</li><li>首页顶部横幅使用椎名真白主题图，桌面和手机分别做了裁切，避免人物被放得过大；</li><li>鼠标跟随的粒子线和端点统一成白色，在粉色背景上更柔和；</li><li>代码块重做成深色卡片：顶部语言标签、行号和复制按钮都重新整理了样式。</li></ul><h2 id="内容更新"><a href="#内容更新" class="headerlink" title="内容更新"></a>内容更新</h2><ul><li>「zjybb 的专属菜单」扩充到 <strong>27 道菜</strong>，新增潮汕丝瓜烙、蒜香烤排骨、手撕鸡和锡纸蒸小海鲜；</li><li>CTF 文章的封面统一成椎名真白，文章页另外使用宽幅顶部图，桌面端不会再出现半张脸的特写；</li><li>迁移并整理了 glibc_master、superheap、msgboard、minihttpd 等几篇 CTF 复盘；</li><li>新增了 CVE-2021-3156 和 Android UnCrackable 系列的整理文章。</li></ul><h2 id="维护方式"><a href="#维护方式" class="headerlink" title="维护方式"></a>维护方式</h2><p>现在主站部署在自己的服务器上，GitHub Pages 作为镜像。构建和发布用根目录的 <code>deploy.ps1</code> 完成，一条命令就能同时更新生成结果和静态资源；仓库里也加了 GitHub Actions，在提交时自动执行一次构建检查。</p><h2 id="下一步"><a href="#下一步" class="headerlink" title="下一步"></a>下一步</h2><p>后面想继续做几件小事：</p><ul><li>压缩一下体积偏大的图片，减少仓库和页面加载压力；</li><li>给服务器站点目录加定期备份；</li><li>继续完善分类页和搜索体验。</li></ul><p>如果你看到旧样式，通常是浏览器缓存，刷新一下即可。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> blog </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> blog </tag>
+            
+            <tag> hexo </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>UnCrackable 1–3：Android 逆向从 Java 层到 native 反调试</title>
       <link href="/2026/12/08/uncrackable-levels-1-3/"/>
       <url>/2026/12/08/uncrackable-levels-1-3/</url>

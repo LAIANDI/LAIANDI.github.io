@@ -19,9 +19,7 @@
 
 /* ===== 首页分类导航与推荐 ===== */
 .home-categories {
-  width: calc(100% - 30px);
-  max-width: 1170px;
-  margin: 30px auto 0;
+  margin: 0 0 20px;
   padding: 20px 22px;
   border-radius: 12px;
   background: rgba(255, 255, 255, .94);
@@ -67,7 +65,7 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 150px;
+  min-height: 220px;
   padding: 16px;
   overflow: hidden;
   border-radius: 12px;
@@ -130,9 +128,7 @@
 
 @media (max-width: 768px) {
   .home-categories {
-    width: calc(100% - 10px);
-    max-width: none;
-    margin: 20px auto 0;
+    margin-bottom: 16px;
     padding: 16px;
   }
 
@@ -142,7 +138,7 @@
   }
 
   .home-category-card {
-    min-height: 120px;
+    min-height: 170px;
     padding: 12px;
   }
 
@@ -162,7 +158,9 @@
   }
 
   .home-category-card {
-    min-height: 140px;
+    min-height: 200px;
   }
 }
+
+
 
