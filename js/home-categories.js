@@ -73,6 +73,14 @@
     );
     if (pinned) pinned.parentNode.prepend(pinned);
 
+    const adctf = chosen.find(item =>
+      item.querySelector(".article-title")?.getAttribute("href")?.includes("adctf2026-pwn-authoring")
+    );
+    if (adctf) {
+      if (pinned) pinned.parentNode.insertBefore(adctf, pinned.nextSibling);
+      else adctf.parentNode.prepend(adctf);
+    }
+
     for (const item of items) {
       if (!chosen.includes(item)) item.remove();
     }
