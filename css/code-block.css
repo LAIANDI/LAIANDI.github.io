@@ -32,8 +32,8 @@
   height: 7px;
   margin-right: 8px;
   border-radius: 50%;
-  background: #49b1f5;
-  box-shadow: 0 0 0 3px rgba(73, 177, 245, .15);
+  background: #d97f95;
+  box-shadow: 0 0 0 3px rgba(217, 127, 149, .18);
   content: "";
 }
 
@@ -127,3 +127,4 @@
     padding: 10px 0 12px 10px;
   }
 }
+
