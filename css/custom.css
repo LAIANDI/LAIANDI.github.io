@@ -162,5 +162,32 @@
   }
 }
 
+/* ===== 首页首屏高度与顶部导航蒙版 ===== */
+#page-header.full_page {
+  height: 82vh;
+  min-height: 560px;
+}
+
+#page-header.full_page::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(73, 35, 45, .3) 0%, rgba(73, 35, 45, .08) 30%, transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+#page-header.full_page #site-info,
+#page-header.full_page #scroll-down {
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page {
+    height: 76vh;
+    min-height: 520px;
+  }
+}
+
 
 

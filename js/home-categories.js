@@ -65,21 +65,15 @@
     const items = Array.from(recent.querySelectorAll(".recent-post-item"));
     if (!items.length) return;
 
+    const hrefOf = item => item.querySelector(".article-title")?.getAttribute("href") || "";
+    const pinnedSlugs = ["cve-2021-3156", "adctf2026-pwn-authoring"];
     const featured = items.filter(item => item.querySelector(".article-title .sticky"));
-    const chosen = featured.length ? featured : items.slice(0, 6);
-
-    const pinned = chosen.find(item =>
-      item.querySelector(".article-title")?.getAttribute("href")?.includes("cve-2021-3156")
-    );
-    if (pinned) pinned.parentNode.prepend(pinned);
-
-    const adctf = chosen.find(item =>
-      item.querySelector(".article-title")?.getAttribute("href")?.includes("adctf2026-pwn-authoring")
-    );
-    if (adctf) {
-      if (pinned) pinned.parentNode.insertBefore(adctf, pinned.nextSibling);
-      else adctf.parentNode.prepend(adctf);
-    }
+    const ordered = [...featured].sort((a, b) => {
+      const aIndex = pinnedSlugs.findIndex(slug => hrefOf(a).includes(slug));
+      const bIndex = pinnedSlugs.findIndex(slug => hrefOf(b).includes(slug));
+      return (aIndex === -1 ? pinnedSlugs.length : aIndex) - (bIndex === -1 ? pinnedSlugs.length : bIndex);
+    });
+    const chosen = (featured.length ? ordered : items).slice(0, 4);
 
     for (const item of items) {
       if (!chosen.includes(item)) item.remove();
@@ -87,6 +81,7 @@
 
     const list = recent.querySelector(".recent-post-items");
     if (list) {
+      for (const item of chosen) list.appendChild(item);
       recent.insertBefore(
         makeHead("推荐阅读", featured.length ? "置顶与精选文章" : "先看看这几篇", "home-featured-head"),
         list
