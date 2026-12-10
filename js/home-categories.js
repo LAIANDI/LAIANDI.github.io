@@ -85,14 +85,22 @@
 
       const head = makeHead("推荐阅读", "", "home-featured-head");
       head.querySelector(".home-featured-head-sub")?.remove();
-
-      const all = document.createElement("a");
-      all.className = "home-featured-all";
-      all.href = "/recommend/";
-      all.textContent = "查看全部推荐 →";
-      head.appendChild(all);
-
       recent.insertBefore(head, list);
+
+      const foot = document.createElement("div");
+      foot.className = "home-featured-foot";
+
+      const more = document.createElement("a");
+      more.className = "home-featured-more";
+      more.href = "/recommend/";
+      more.append("查看全部推荐");
+
+      const arrow = document.createElement("span");
+      arrow.className = "home-featured-more-arrow";
+      arrow.textContent = "→";
+      more.appendChild(arrow);
+      foot.appendChild(more);
+      recent.appendChild(foot);
     }
 
     document.getElementById("pagination")?.remove();
