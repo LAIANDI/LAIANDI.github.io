@@ -1,4 +1,5 @@
 (() => {
+  if (window.matchMedia("(max-width: 768px)").matches) return;
   if (document.getElementById("canvas-nest-white")) return;
 
   const canvas = document.createElement("canvas");

@@ -82,10 +82,17 @@
     const list = recent.querySelector(".recent-post-items");
     if (list) {
       for (const item of chosen) list.appendChild(item);
-      recent.insertBefore(
-        makeHead("推荐阅读", featured.length ? "置顶与精选文章" : "先看看这几篇", "home-featured-head"),
-        list
-      );
+
+      const head = makeHead("推荐阅读", "", "home-featured-head");
+      head.querySelector(".home-featured-head-sub")?.remove();
+
+      const all = document.createElement("a");
+      all.className = "home-featured-all";
+      all.href = "/recommend/";
+      all.textContent = "查看全部推荐 →";
+      head.appendChild(all);
+
+      recent.insertBefore(head, list);
     }
 
     document.getElementById("pagination")?.remove();
@@ -100,6 +107,7 @@
     const categoryList = document.getElementById("aside-cat-list");
     if (categoryList) buildCategories(recent, categoryList);
     buildFeatured(recent);
+    document.querySelector("#aside-content .card-categories")?.remove();
   };
 
   init();
