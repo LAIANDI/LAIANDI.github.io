@@ -93,12 +93,20 @@
       const more = document.createElement("a");
       more.className = "home-featured-more";
       more.href = "/recommend/";
-      more.append("查看全部推荐");
+
+      const icon = document.createElement("span");
+      icon.className = "home-featured-more-icon";
+      icon.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i>';
+
+      const label = document.createElement("span");
+      label.className = "home-featured-more-label";
+      label.textContent = "查看全部推荐";
 
       const arrow = document.createElement("span");
       arrow.className = "home-featured-more-arrow";
-      arrow.textContent = "→";
-      more.appendChild(arrow);
+      arrow.innerHTML = '<i class="fas fa-arrow-right"></i>';
+
+      more.append(icon, label, arrow);
       foot.appendChild(more);
       recent.appendChild(foot);
     }
