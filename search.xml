@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>给 OpenCode 写一个会话目录</title>
+      <link href="/2026/12/12/opencode-session-toc/"/>
+      <url>/2026/12/12/opencode-session-toc/</url>
+      
+        <content type="html"><![CDATA[<p>最近在 OpenCode 里开了一个很长的会话，翻前面的提问要一路往上滚，滚到一半就忘了自己要找什么。TUI 里有 <code>/timeline</code>，但桌面版是另一套界面，侧边栏只有文件树和 diff，没有一份“这个会话都聊了什么”的目录。于是我花了点时间，写了一个 GUI 插件：<strong>opencode-session-toc</strong>。</p><p>它的样子很简单：会话侧边栏多一个「目录」标签，按时间列出这个会话里的所有用户提问，每条带编号、时间、提问摘要，以及该轮回答的前 90 个字。顶部可以搜索，可以切换正序&#x2F;倒序；点一条，就跳到对话里的对应位置。快捷键是 <code>Ctrl+Alt+I</code>，也可以在命令面板里搜「目录」，或者在输入框敲 <code>/toc</code>。</p><span id="more"></span><table><thead><tr><th>操作</th><th>快捷键 &#x2F; 入口</th></tr></thead><tbody><tr><td>打开 &#x2F; 关闭目录</td><td><code>Ctrl+Alt+I</code></td></tr><tr><td>命令面板</td><td><code>Ctrl+K</code>，搜「目录」或 <code>toc</code></td></tr><tr><td>斜杠命令</td><td><code>/toc</code></td></tr><tr><td>跳转</td><td>点击目录里的任意一条</td></tr></tbody></table><h2 id="从侧边栏开始"><a href="#从侧边栏开始" class="headerlink" title="从侧边栏开始"></a>从侧边栏开始</h2><p>OpenCode 的插件可以同时有 server、TUI、GUI 三部分。这个插件真正干活的是 GUI 部分，但 <code>src/index.ts</code> 里还是留了一个空的 server half。原因很实际：本地目录如果只有 <code>./gui-experimental</code>，服务器列插件时看不到它，桌面端也就拿不到 GUI bundle。留一个空的 <code>Plugin.define(&#123; id: &quot;session-toc&quot;, setup() &#123;&#125; &#125;)</code> 之后，服务端会把它列出来，<code>package.json</code> 的 <code>exports</code> 再把 <code>./gui-experimental</code> 解析到 <code>dist/gui-experimental.cjs</code>。</p><p>GUI 入口必须是 <code>.cjs</code> 或 <code>.js</code>，所以构建用 <code>@opencode/plugin/gui/vite</code> 的 preset，输出单个 CommonJS 文件。<code>dist</code> 直接提交进仓库，别人 clone 下来不用构建就能用；改源码才需要 <code>npm install &amp;&amp; npm run build</code>。</p><h2 id="数据其实有两份"><a href="#数据其实有两份" class="headerlink" title="数据其实有两份"></a>数据其实有两份</h2><p>面板里的数据混了两份。一份是 <code>data.session.message.list(session.id)</code>，也就是已经加载到前端的消息；新提问、当前正在看的回答都从这里来。另一份是打开面板时通过 <code>server.client.message.list(&#123; sessionID, type: &quot;user&quot;, limit: 200, cursor &#125;)</code> 分页拉下来的完整提问列表。两份按 id 合并，去掉 pending 和已经 revert 的消息，再按时间排序。编号永远按时间正序给，所以不管显示顺序怎么切，<code>#1</code> 都是最早那条。</p><p>这里有一个很容易踩的坑：桌面端的 <code>OpenCodeClient</code> 是顶层方法，<code>client.message.list</code>，不是 <code>client.api.message.list</code>。后者是别的地方的 SDK 包装，写成 <code>.api</code> 运行时会抛 <code>Cannot read properties of undefined (reading &#39;message&#39;)</code>。我第一次点开面板看到的就是这个红字。</p><p>回答预览只从已加载消息里找：对每条 user 消息，往后扫到下一个 user 之前的第一条 assistant，取前 90 个字。这样不用为了目录把所有历史都拉下来。</p><h2 id="跳转是最后才做对的"><a href="#跳转是最后才做对的" class="headerlink" title="跳转是最后才做对的"></a>跳转是最后才做对的</h2><p>最开始想用 URL hash：把地址改成 <code>#message-&lt;id&gt;</code>，再补一个 <code>popstate</code>，让时间线把对应消息滚进视野。网页版上这招有效，桌面版点了却没反应。后来才想明白，桌面窗口用的是 MemoryRouter，<code>history.replaceState</code> 改的是浏览器地址，<code>useLocation</code> 根本不会更新。</p><p>退而求其次，借内置的「Jump to message」对话框：打开它，把提问文本填进搜索框，点第一条结果，让官方逻辑完成跳转。能用，但会闪一下搜索框；把对话框临时隐藏，还是会有焦点和重绘的抖动。</p><p>最后的做法是纯导航命令。先确认目标消息已经加载，需要的话调用 <code>data.session.message.loadMore</code> 把历史补齐；然后算出目标在当前提问列表里的位置，调用内置命令 <code>message.previous</code> &#x2F; <code>message.next</code> 一步一步走过去。<code>ctx.commands.run</code> 会直接跑命令，不走键盘事件；能同步走完就同步走完，桌面端如果没跟上，再用每帧一次的循环补几步。整个过程不打开任何对话框，滚动、虚拟列表和跟随状态都由 timeline cursor 自己处理，界面不会闪。目标离得很远时会多走几步，历史加载期间会有一个「正在加载历史…」的小提示。</p><p>这个方案依赖 OpenCode 的内部命令 ID 和时间线的 DOM 结构，不是公开 API；2.5.x 上工作正常，以后官方改了就跟着改。</p><h2 id="还有几个小坑"><a href="#还有几个小坑" class="headerlink" title="还有几个小坑"></a>还有几个小坑</h2><p><strong>重复注册。</strong> 插件目录如果放在 <code>~/.config/opencode/plugins/</code> 下，会被自动发现；再写进 <code>opencode.json</code> 的 <code>plugins</code>，就会注册两次，报 <code>Duplicate plugin ID</code>。放在 <code>plugins/</code> 下就不要再写配置，或者放在 <code>plugins/</code> 外再写配置。</p><p><strong>颜色。</strong> 面板的颜色全部走 OpenCode 的 CSS 变量（<code>--text-base</code>、<code>--text-strong</code>、<code>--border-*</code> 这些），明暗主题都能跟着变。序号最早用 <code>--text-weaker</code>，在浅色主题下几乎看不清，后来改成 <code>--text-base</code> 并加了一点字重。</p><p><strong>排序。</strong> 一开始是倒序，最新提问在最上面；后来改成默认正序，<code>#1</code> 在最上面，右上角留了一个箭头随时切换。正序更像目录，倒序更适合快速看最近在聊什么。</p><h2 id="怎么装"><a href="#怎么装" class="headerlink" title="怎么装"></a>怎么装</h2><p>仓库在 <a href="https://github.com/LAIANDI/opencode-session-toc">LAIANDI&#x2F;opencode-session-toc</a>。把仓库 clone 到 OpenCode 配置目录下的 <code>extensions/session-toc</code>，然后在全局 <code>opencode.json</code> 的 <code>plugins</code> 里加绝对路径：</p><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;plugins&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="string">&quot;D:/opencode/config/opencode/extensions/session-toc&quot;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure><p>改完配置 OpenCode 会自动重载；没反应就 <code>Ctrl+R</code> 重载窗口。打开任意会话，按 <code>Ctrl+Alt+I</code>，或者 <code>Ctrl+K</code> 搜「目录」，或者敲 <code>/toc</code>。点击目录里的条目，会先补齐历史，然后直接落到对应消息，不会弹搜索框。</p><p>这个插件很小，功能也克制：只列用户提问，不把每条 assistant 消息和工具调用都铺开；回答摘要只从已加载消息里取。它解决的是“我知道自己问过，但找不到在哪”的问题，不是替代完整的会话搜索。如果你也在用 OpenCode Desktop，可以拿去试试；遇到 OpenCode 升级后的 API 变化，仓库里也有一份 <code>DEVELOPMENT.md</code> 记录踩过的坑。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 小项目 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> opencode </tag>
+            
+            <tag> 插件 </tag>
+            
+            <tag> TOC </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>CVE-2022-0847：Dirty Pipe，往 page cache 里写一页</title>
       <link href="/2026/12/10/cve-2022-0847/"/>
       <url>/2026/12/10/cve-2022-0847/</url>
