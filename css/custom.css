@@ -599,3 +599,15 @@
     height: 165px;
   }
 }
+
+/* ===== 侧栏 Follow Me 按钮 ===== */
+#card-info-btn {
+  background: #d48a9e !important;
+  color: #fff !important;
+  transition: background .25s ease, transform .25s ease;
+}
+
+#card-info-btn:hover {
+  background: #e3a4b3 !important;
+  transform: translateY(-1px);
+}
