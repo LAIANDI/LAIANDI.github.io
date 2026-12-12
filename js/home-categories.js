@@ -95,10 +95,6 @@
       more.className = "home-featured-more";
       more.href = "/recommend/";
 
-      const icon = document.createElement("span");
-      icon.className = "home-featured-more-icon";
-      icon.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i>';
-
       const label = document.createElement("span");
       label.className = "home-featured-more-label";
       label.textContent = "查看全部推荐";
@@ -107,7 +103,7 @@
       arrow.className = "home-featured-more-arrow";
       arrow.innerHTML = '<i class="fas fa-arrow-right"></i>';
 
-      more.append(icon, label, arrow);
+      more.append(label, arrow);
       foot.appendChild(more);
       recent.appendChild(foot);
     }
