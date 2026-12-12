@@ -488,7 +488,7 @@
 
 .recommend-item-title {
   margin: 0 !important;
-  color: #3d2d32 !important;
+  color: #111 !important;
   font-size: 18.5px !important;
   font-weight: 700;
   line-height: 1.45;
@@ -496,7 +496,7 @@
 }
 
 .recommend-item:hover .recommend-item-title {
-  color: #b85a72 !important;
+  color: #111 !important;
 }
 
 .recommend-item-desc {
