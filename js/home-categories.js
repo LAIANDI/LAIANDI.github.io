@@ -21,7 +21,8 @@
       blog: "/img/redhouse.png",
       ctf: "/img/ctf-mashiro-cover.jpg",
       cve: "/img/cve/cve-2021-3156/05-root.png",
-      zjy: "/img/2.png"
+      zjy: "/img/2.png",
+      "小项目": "/img/opencode-session-toc/cover.png"
     };
 
     const section = document.createElement("section");
