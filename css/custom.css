@@ -409,7 +409,7 @@
   overflow: hidden;
   border: 1px solid #f2dfe5;
   border-radius: 20px;
-  background: linear-gradient(145deg, #ffffff 0%, #fffafb 65%, #fff3f6 100%);
+  background: #fff;
   text-decoration: none !important;
   box-shadow: 0 8px 22px rgba(184, 90, 114, .07);
   transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .3s ease;
