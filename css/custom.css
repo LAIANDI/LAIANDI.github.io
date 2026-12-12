@@ -180,18 +180,17 @@
 }
 
 /* ===== 首页首屏高度与顶部导航蒙版 ===== */
-#page-header.full_page {
-  height: 82vh;
-  min-height: 560px;
-}
-
 #page-header.full_page::after {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(73, 35, 45, .3) 0%, rgba(73, 35, 45, .08) 30%, transparent 58%);
+  background: linear-gradient(180deg, rgba(73, 35, 45, .16) 0%, rgba(73, 35, 45, .04) 28%, transparent 55%);
   content: "";
   pointer-events: none;
+}
+
+#page-header.full_page:not(.not-top-img)::before {
+  background-color: rgba(0, 0, 0, .1) !important;
 }
 
 #page-header.full_page #site-info,
@@ -200,11 +199,6 @@
 }
 
 @media (max-width: 768px) {
-  #page-header.full_page {
-    height: 76vh;
-    min-height: 520px;
-  }
-
   #page-header.post-bg {
     background-position: 72% center;
   }
