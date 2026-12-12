@@ -204,6 +204,10 @@
     height: 76vh;
     min-height: 520px;
   }
+
+  #page-header.post-bg {
+    background-position: 72% center;
+  }
 }
 
 
