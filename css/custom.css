@@ -1014,3 +1014,44 @@ h6,
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Compact recommend cards */
+.recommend-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.recommend-item {
+  min-height: 180px !important;
+  gap: 16px !important;
+  padding: 12px !important;
+}
+
+.recommend-item-cover-wrap {
+  flex: 0 0 210px !important;
+  min-height: 150px !important;
+}
+
+.recommend-item-cover {
+  min-height: 150px !important;
+}
+
+.recommend-item-title {
+  font-size: 17px !important;
+}
+
+.recommend-item-desc {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+.recommend-item-cta {
+  font-size: 12.5px !important;
+}
+
+@media (max-width: 680px) {
+  .recommend-item-cover-wrap {
+    height: 160px !important;
+  }
+}
