@@ -757,7 +757,7 @@ h6,
 }
 
 .home-category-card {
-  min-height: 210px;
+  min-height: 280px;
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: none;
