@@ -655,7 +655,7 @@ body {
 #page-header.full_page #site-info {
   top: 50%;
   max-width: 900px;
-  padding: 0 clamp(26px, 7vw, 110px) 0 clamp(64px, 10vw, 170px);
+  padding: 0 24px 0 max(24px, calc((100vw - 1200px) / 2 + 15px));
   text-align: left;
   transform: translateY(-50%);
 }
