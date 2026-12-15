@@ -5,10 +5,13 @@
     const title = document.createElement("span");
     title.className = `${className}-title`;
     title.textContent = titleText;
-    const subtitle = document.createElement("span");
-    subtitle.className = `${className}-sub`;
-    subtitle.textContent = subtitleText;
-    head.append(title, subtitle);
+    head.appendChild(title);
+    if (subtitleText) {
+      const subtitle = document.createElement("span");
+      subtitle.className = `${className}-sub`;
+      subtitle.textContent = subtitleText;
+      head.appendChild(subtitle);
+    }
     return head;
   };
 
@@ -27,7 +30,7 @@
 
     const section = document.createElement("section");
     section.className = "home-categories";
-    section.appendChild(makeHead("分类", "按方向浏览文章", "home-categories-head"));
+    section.appendChild(makeHead("分类", "", "home-categories-head"));
 
     const grid = document.createElement("div");
     grid.className = "home-categories-grid";

@@ -1299,9 +1299,10 @@ h6,
 
 .home-category-index {
   color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
-  letter-spacing: .08em;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 
 .home-category-name {
