@@ -1666,17 +1666,20 @@ h6,
 
 .home-changelog-date {
   color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
-  letter-spacing: .01em;
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
   white-space: nowrap;
 }
 
 .home-changelog-tag {
   color: var(--accent);
-  font-size: 14px;
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .12em;
 }
 
 .home-changelog-title {
@@ -1715,32 +1718,38 @@ h6,
 
 .changelog-entry {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 24px;
-  padding: 25px 0;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .changelog-meta {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
   gap: 10px;
-  padding-top: 1px;
+  text-align: center;
 }
 
 .changelog-date {
   color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  letter-spacing: 0;
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+  line-height: 1.2;
 }
 
 .changelog-tag {
   color: var(--accent);
-  font-size: 15px;
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: .12em;
+  letter-spacing: .18em;
 }
 
 .changelog-page .changelog-title {
@@ -1805,11 +1814,11 @@ h6,
   }
 
   .home-changelog-date {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .home-changelog-tag {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .home-changelog-title {
@@ -1825,16 +1834,18 @@ h6,
   .changelog-meta {
     flex-direction: row;
     align-items: baseline;
+    justify-content: flex-start;
+    align-self: stretch;
     gap: 10px;
-    padding-top: 0;
+    text-align: left;
   }
 
   .changelog-date {
-    font-size: 18px;
+    font-size: 22px;
   }
 
   .changelog-tag {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .changelog-page .changelog-title {
