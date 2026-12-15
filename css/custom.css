@@ -2330,3 +2330,242 @@ h6,
   background: rgba(24, 22, 21, .96);
   color: var(--accent);
 }
+
+/* ===== Dropdown adaptation on image-banner pages ===== */
+#page-header.not-home-page .nav-drawer,
+#page-header.post-bg .nav-drawer {
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 14px;
+  background: rgba(250, 246, 240, .86);
+  box-shadow: 0 22px 54px rgba(24, 16, 18, .22), inset 0 1px 0 rgba(255, 255, 255, .65);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+
+[data-theme='dark'] #page-header.not-home-page .nav-drawer,
+[data-theme='dark'] #page-header.post-bg .nav-drawer {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(22, 20, 19, .84);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* ===== Local search modal ===== */
+#search-mask {
+  background: rgba(22, 16, 18, .44) !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+#local-search .search-dialog {
+  top: 11vh;
+  left: 50%;
+  width: min(640px, calc(100vw - 32px));
+  margin-left: calc(min(640px, calc(100vw - 32px)) / -2);
+  padding: 22px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper) !important;
+  box-shadow: 0 30px 80px rgba(24, 16, 18, .28);
+  color: var(--ink);
+}
+
+#local-search .search-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 1em;
+  line-height: 1;
+}
+
+#local-search .search-dialog-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+#local-search .search-close-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+
+#local-search .search-close-button:hover {
+  background: rgba(141, 79, 95, .08);
+  color: var(--accent);
+}
+
+#local-search .local-search-input {
+  margin: 0;
+  width: 100%;
+}
+
+#local-search .local-search-input input {
+  width: 100%;
+  padding: 8px 2px 11px;
+  border: 0;
+  border-bottom: 1px solid rgba(141, 79, 95, .34);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+#local-search .local-search-input input:focus {
+  border-bottom-color: var(--accent);
+}
+
+#local-search .local-search-input input::placeholder {
+  color: var(--muted);
+  opacity: .68;
+}
+
+#local-search .local-search-input + hr {
+  display: none;
+}
+
+#local-search .search-dialog hr {
+  height: 1px;
+  margin: 15px 0;
+  border: 0;
+  background: var(--line);
+  opacity: 1;
+}
+
+#local-search .search-dialog hr::before,
+#local-search .search-dialog hr::after {
+  display: none !important;
+  content: none !important;
+}
+
+#local-search #loading-database {
+  padding: 18px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+
+#local-search #loading-database .fa-spinner {
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+#local-search #local-search-results {
+  margin-top: 0;
+}
+
+#local-search .search-result-list {
+  margin: 0;
+  padding: 0;
+  max-height: min(48vh, 440px);
+  overflow-y: auto;
+  list-style: none;
+}
+
+#local-search .local-search-hit-item {
+  display: block !important;
+  margin: 0 !important;
+  padding: 13px 0 !important;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.7;
+  transform: none !important;
+}
+
+#local-search .local-search-hit-item:last-child {
+  border-bottom: 0;
+}
+
+#local-search .local-search-hit-item::before {
+  display: none !important;
+  content: none !important;
+}
+
+#local-search .local-search-hit-item a {
+  display: block;
+  color: var(--ink) !important;
+  text-decoration: none;
+}
+
+#local-search .search-result-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink) !important;
+  font-family: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color .2s ease;
+}
+
+#local-search .local-search-hit-item a:hover .search-result-title {
+  color: var(--accent) !important;
+}
+
+#local-search .search-result {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 13px;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+#local-search .search-keyword {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: rgba(141, 79, 95, .12);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#local-search #local-search-stats .search-result-stats {
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  #local-search .search-dialog {
+    top: 9vh;
+    left: 50%;
+    width: calc(100vw - 28px);
+    height: auto;
+    margin-left: calc((100vw - 28px) / -2);
+    padding: 18px 18px 16px;
+    border-radius: 12px;
+  }
+
+  #local-search .search-dialog-title {
+    font-size: 19px;
+  }
+
+  #local-search .search-result-list {
+    max-height: calc(70vh - 160px) !important;
+  }
+
+  #local-search .search-result-title {
+    font-size: 16px;
+  }
+}
