@@ -1754,6 +1754,11 @@ h6,
   line-height: 1.45;
 }
 
+.changelog-page .changelog-title::before {
+  display: none !important;
+  content: none !important;
+}
+
 .changelog-page .changelog-summary {
   margin: 9px 0 0 !important;
   color: var(--muted);
