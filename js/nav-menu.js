@@ -51,9 +51,10 @@
   icon.innerHTML = "<i></i><i></i><i></i>";
   trigger.appendChild(icon);
 
-  const panel = document.createElement("div");
+  const panel = document.createElement("nav");
   panel.className = "nav-drawer";
   panel.id = "nav-drawer-panel";
+  panel.setAttribute("aria-label", "站内导航");
 
   const makeLink = item => {
     const link = document.createElement("a");
@@ -68,33 +69,35 @@
     return link;
   };
 
-  const primaryGrid = document.createElement("div");
-  primaryGrid.className = "nav-drawer-grid";
-
   const searchButton = document.createElement("button");
   searchButton.type = "button";
-  searchButton.className = "nav-drawer-link nav-drawer-search";
-  searchButton.textContent = "搜索";
+  searchButton.className = "nav-drawer-search";
+  searchButton.innerHTML = '<span>搜索</span><i class="fas fa-search" aria-hidden="true"></i>';
   searchButton.addEventListener("click", () => {
     close();
     const target = document.querySelector("#search-button .site-page");
     if (target) target.click();
   });
+  panel.appendChild(searchButton);
 
-  primaryGrid.appendChild(searchButton);
-  primary.forEach(item => primaryGrid.appendChild(makeLink(item)));
-  panel.appendChild(primaryGrid);
+  const makeColumn = (labelText, items) => {
+    const column = document.createElement("div");
+    column.className = "nav-drawer-column";
 
-  if (secondary.length) {
-    const divider = document.createElement("div");
-    divider.className = "nav-drawer-divider";
-    panel.appendChild(divider);
+    const label = document.createElement("span");
+    label.className = "nav-drawer-label";
+    label.textContent = labelText;
+    column.appendChild(label);
 
-    const secondaryGrid = document.createElement("div");
-    secondaryGrid.className = "nav-drawer-grid";
-    secondary.forEach(item => secondaryGrid.appendChild(makeLink(item)));
-    panel.appendChild(secondaryGrid);
-  }
+    items.forEach(item => column.appendChild(makeLink(item)));
+    return column;
+  };
+
+  const columns = document.createElement("div");
+  columns.className = "nav-drawer-columns";
+  columns.appendChild(makeColumn("浏览", primary));
+  if (secondary.length) columns.appendChild(makeColumn("更多", secondary));
+  panel.appendChild(columns);
 
   wrap.append(trigger, panel);
   menus.appendChild(wrap);
