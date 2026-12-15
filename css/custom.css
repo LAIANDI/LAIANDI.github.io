@@ -1646,7 +1646,7 @@ h6,
 
 .home-changelog-item {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
   gap: 20px;
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
@@ -1660,23 +1660,23 @@ h6,
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 2px;
+  gap: 12px;
+  padding-top: 1px;
 }
 
 .home-changelog-date {
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-  letter-spacing: .02em;
+  font-size: 18px;
+  letter-spacing: .01em;
   white-space: nowrap;
 }
 
 .home-changelog-tag {
   color: var(--accent);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: .12em;
+  letter-spacing: .1em;
 }
 
 .home-changelog-title {
@@ -1715,7 +1715,7 @@ h6,
 
 .changelog-entry {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: 24px;
   padding: 25px 0;
   border-bottom: 1px solid var(--line);
@@ -1725,22 +1725,22 @@ h6,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
-  padding-top: 3px;
+  gap: 10px;
+  padding-top: 1px;
 }
 
 .changelog-date {
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-  letter-spacing: .02em;
+  font-size: 21px;
+  letter-spacing: 0;
 }
 
 .changelog-tag {
   color: var(--accent);
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
 }
 
 .changelog-page .changelog-title {
@@ -1804,6 +1804,14 @@ h6,
     padding: 15px 0;
   }
 
+  .home-changelog-date {
+    font-size: 16px;
+  }
+
+  .home-changelog-tag {
+    font-size: 13.5px;
+  }
+
   .home-changelog-title {
     font-size: 16px;
   }
@@ -1819,6 +1827,14 @@ h6,
     align-items: baseline;
     gap: 10px;
     padding-top: 0;
+  }
+
+  .changelog-date {
+    font-size: 18px;
+  }
+
+  .changelog-tag {
+    font-size: 14px;
   }
 
   .changelog-page .changelog-title {
