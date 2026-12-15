@@ -29,7 +29,6 @@
     if (!button) return;
     const playing = !audio.paused && !audio.ended;
     button.classList.toggle("playing", playing);
-    button.innerHTML = `<i class="fas fa-${playing ? "pause" : "music"}"></i>`;
     button.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
     button.setAttribute("aria-pressed", String(playing));
   };
@@ -121,7 +120,7 @@
       button.id = "bg-music-toggle";
       button.className = "music-toggle";
       button.type = "button";
-      button.innerHTML = '<i class="fas fa-music"></i>';
+      button.innerHTML = '<span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
       button.title = [tracks[0].title, tracks[0].artist].filter(Boolean).join(" - ");
       button.setAttribute("aria-label", "播放背景音乐");
       button.setAttribute("aria-pressed", "false");
