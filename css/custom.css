@@ -640,7 +640,27 @@ body {
 }
 
 #web_bg.bg-animation {
-  animation: none !important;
+  animation: web-bg-fade 1.6s ease-out both !important;
+}
+
+[data-theme='dark'] #web_bg.bg-animation {
+  animation-name: web-bg-fade-dark !important;
+}
+
+@keyframes web-bg-fade {
+  from { opacity: 0; }
+  to { opacity: .2; }
+}
+
+@keyframes web-bg-fade-dark {
+  from { opacity: 0; }
+  to { opacity: .06; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #web_bg.bg-animation {
+    animation: none !important;
+  }
 }
 
 /* Hero */
