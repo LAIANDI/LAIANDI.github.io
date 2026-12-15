@@ -1,5 +1,5 @@
 (() => {
-  const nav = document.querySelector("#page-header.full_page #nav");
+  const nav = document.querySelector("#page-header #nav");
   const menus = nav && nav.querySelector("#menus");
   if (!nav || !menus || nav.querySelector(".nav-drawer-wrap")) return;
 
