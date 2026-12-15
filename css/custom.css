@@ -1381,3 +1381,106 @@ h6,
 #page-header.full_page #nav .site-page::after {
   background-color: var(--accent) !important;
 }
+
+
+/* ===== Hero revert: full-screen image with overlaid text ===== */
+#page-header.full_page {
+  background-color: var(--paper) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+}
+
+#page-header.full_page:not(.not-top-img)::before {
+  background-color: rgba(20, 15, 15, .08) !important;
+}
+
+#page-header.full_page::after {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: linear-gradient(90deg, rgba(24, 18, 20, .58) 0%, rgba(24, 18, 20, .22) 46%, transparent 72%) !important;
+  content: "";
+  pointer-events: none;
+}
+
+#page-header.full_page #site-info {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 24px 0 max(24px, calc((100vw - 1200px) / 2 + 15px));
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+#page-header.full_page #site-info::before {
+  color: rgba(255, 255, 255, .72);
+}
+
+#page-header.full_page #site-title {
+  color: #fff;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  font-size: clamp(44px, 6vw, 78px);
+  letter-spacing: .03em;
+  line-height: 1.15;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+
+#page-header.full_page #site-info::after {
+  color: rgba(255, 255, 255, .78);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+
+#page-header.full_page #scroll-down {
+  display: block;
+}
+
+#page-header.full_page #nav {
+  border-bottom: 0;
+  background: transparent !important;
+  backdrop-filter: none;
+}
+
+#page-header.full_page #nav .site-page,
+#page-header.full_page #nav .site-name,
+#page-header.full_page #nav .nav-site-title,
+#page-header.full_page #nav i {
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .3) !important;
+}
+
+#page-header.full_page #nav .site-page:hover {
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page {
+    background-position: center center !important;
+    background-size: cover !important;
+  }
+
+  #page-header.full_page #site-info {
+    top: 24%;
+    width: 100%;
+    padding: 0 22px;
+    transform: none;
+  }
+
+  #page-header.full_page #site-title {
+    color: #fff;
+    font-size: clamp(38px, 11vw, 52px);
+    text-shadow: 0 2px 10px rgba(40, 20, 25, .28);
+  }
+
+  #page-header.full_page #site-info::before {
+    color: rgba(255, 255, 255, .72);
+  }
+
+  #page-header.full_page #site-info::after {
+    color: rgba(255, 255, 255, .78);
+    text-shadow: 0 1px 6px rgba(40, 20, 25, .32);
+  }
+}
