@@ -120,6 +120,78 @@
     recent.classList.add("home-featured");
   };
 
+  const buildChangelog = recent => {
+    if (recent.dataset.changelogMounted) return;
+    recent.dataset.changelogMounted = "1";
+
+    fetch("/changelog.json", { cache: "no-store" })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        const entries = Array.isArray(data && data.entries) ? data.entries.slice(0, 4) : [];
+        if (!entries.length) return;
+
+        const section = document.createElement("section");
+        section.className = "home-changelog";
+
+        const head = document.createElement("div");
+        head.className = "home-changelog-head";
+
+        const title = document.createElement("span");
+        title.className = "home-changelog-head-title";
+        title.textContent = "更新日志";
+
+        const more = document.createElement("a");
+        more.className = "home-changelog-all";
+        more.href = "/changelog/";
+        more.textContent = "全部日志";
+
+        head.append(title, more);
+
+        const list = document.createElement("div");
+        list.className = "home-changelog-list";
+
+        for (const entry of entries) {
+          const item = document.createElement("article");
+          item.className = "home-changelog-item";
+
+          const meta = document.createElement("div");
+          meta.className = "home-changelog-meta";
+
+          const date = document.createElement("time");
+          date.className = "home-changelog-date";
+          date.dateTime = entry.date || "";
+          date.textContent = (entry.date || "").replace(/-/g, ".");
+
+          const tag = document.createElement("span");
+          tag.className = "home-changelog-tag";
+          tag.textContent = entry.tag || "更新";
+          meta.append(date, tag);
+
+          const body = document.createElement("div");
+          body.className = "home-changelog-body";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "home-changelog-title";
+          titleEl.textContent = entry.title || "";
+
+          const summaryEl = document.createElement("p");
+          summaryEl.className = "home-changelog-summary";
+          summaryEl.textContent = entry.summary || "";
+
+          body.append(titleEl, summaryEl);
+          item.append(meta, body);
+          list.appendChild(item);
+        }
+
+        section.append(head, list);
+
+        const foot = recent.querySelector(".home-featured-foot");
+        if (foot && foot.parentNode === recent) recent.insertBefore(section, foot.nextSibling);
+        else recent.appendChild(section);
+      })
+      .catch(() => {});
+  };
+
   const init = () => {
     const isHome = location.pathname === "/" || location.pathname === "/index.html";
     const recent = document.getElementById("recent-posts");
@@ -128,6 +200,7 @@
     const categoryList = document.getElementById("aside-cat-list");
     if (categoryList) buildCategories(recent, categoryList);
     buildFeatured(recent);
+    buildChangelog(recent);
     document.querySelector("#aside-content .card-categories")?.remove();
   };
 
