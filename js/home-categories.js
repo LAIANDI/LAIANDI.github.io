@@ -34,7 +34,6 @@
 
     const grid = document.createElement("div");
     grid.className = "home-categories-grid";
-    let order = 0;
 
     for (const link of links) {
       const name = link.querySelector(".card-category-list-name")?.textContent.trim() || "";
@@ -52,10 +51,6 @@
       const info = document.createElement("span");
       info.className = "home-category-info";
 
-      const indexEl = document.createElement("span");
-      indexEl.className = "home-category-index";
-      indexEl.textContent = String(++order).padStart(2, "0");
-
       const nameEl = document.createElement("span");
       nameEl.className = "home-category-name";
       nameEl.textContent = name;
@@ -64,7 +59,7 @@
       countEl.className = "home-category-count";
       countEl.textContent = count ? `${count} 篇` : "";
 
-      info.append(indexEl, nameEl, countEl);
+      info.append(nameEl, countEl);
       card.append(image, info);
       grid.appendChild(card);
     }
