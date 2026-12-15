@@ -105,6 +105,7 @@
   function setOpen(open) {
     wrap.classList.toggle("open", open);
     trigger.setAttribute("aria-expanded", String(open));
+    if (!open) cancelHoverClose();
   }
 
   function close() {
@@ -113,6 +114,25 @@
 
   let openedByHover = false;
   let lastPointerType = "mouse";
+  let hoverCloseTimer = null;
+
+  function cancelHoverClose() {
+    if (hoverCloseTimer) {
+      window.clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = null;
+    }
+  }
+
+  function scheduleHoverClose() {
+    cancelHoverClose();
+    hoverCloseTimer = window.setTimeout(() => {
+      hoverCloseTimer = null;
+      if (wrap.matches(":hover")) return;
+      const active = document.activeElement;
+      const keyboardFocus = wrap.contains(active) && active.matches(":focus-visible");
+      if (!keyboardFocus) setOpen(false);
+    }, 180);
+  }
 
   trigger.addEventListener("pointerdown", event => {
     lastPointerType = event.pointerType || "mouse";
@@ -120,6 +140,7 @@
 
   trigger.addEventListener("click", event => {
     event.stopPropagation();
+    cancelHoverClose();
     if (event.detail === 0) {
       setOpen(true);
     } else if (lastPointerType === "mouse" && openedByHover) {
@@ -131,6 +152,7 @@
 
   const handleHoverEnter = event => {
     if (event.type === "pointerenter" && event.pointerType && event.pointerType !== "mouse") return;
+    cancelHoverClose();
     openedByHover = true;
     setOpen(true);
   };
@@ -138,9 +160,7 @@
   const handleHoverLeave = event => {
     if (event.type === "pointerleave" && event.pointerType && event.pointerType !== "mouse") return;
     openedByHover = false;
-    const active = document.activeElement;
-    const keyboardFocus = wrap.contains(active) && active.matches(":focus-visible");
-    if (!keyboardFocus) setOpen(false);
+    scheduleHoverClose();
   };
 
   wrap.addEventListener("pointerenter", handleHoverEnter);
@@ -148,9 +168,12 @@
   wrap.addEventListener("pointerleave", handleHoverLeave);
   wrap.addEventListener("mouseleave", handleHoverLeave);
 
-  wrap.addEventListener("focusin", () => setOpen(true));
+  wrap.addEventListener("focusin", () => {
+    cancelHoverClose();
+    setOpen(true);
+  });
   wrap.addEventListener("focusout", event => {
-    if (!wrap.contains(event.relatedTarget)) setOpen(false);
+    if (!wrap.contains(event.relatedTarget)) scheduleHoverClose();
   });
 
   document.addEventListener("click", event => {
