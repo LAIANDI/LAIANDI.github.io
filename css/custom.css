@@ -1646,8 +1646,8 @@ h6,
 
 .home-changelog-item {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 20px;
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -1660,21 +1660,22 @@ h6,
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   padding-top: 2px;
 }
 
 .home-changelog-date {
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
-  letter-spacing: .04em;
+  font-size: 15px;
+  letter-spacing: .02em;
   white-space: nowrap;
 }
 
 .home-changelog-tag {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
   letter-spacing: .12em;
 }
 
@@ -1714,7 +1715,7 @@ h6,
 
 .changelog-entry {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 24px;
   padding: 25px 0;
   border-bottom: 1px solid var(--line);
@@ -1724,21 +1725,22 @@ h6,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding-top: 4px;
+  gap: 9px;
+  padding-top: 3px;
 }
 
 .changelog-date {
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
-  letter-spacing: .04em;
+  font-size: 15px;
+  letter-spacing: .02em;
 }
 
 .changelog-tag {
   color: var(--accent);
-  font-size: 11px;
-  letter-spacing: .18em;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
 }
 
 .changelog-page .changelog-title {
