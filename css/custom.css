@@ -2091,12 +2091,12 @@ h6,
   top: calc(100% + 14px);
   right: 0;
   z-index: 5;
-  width: 336px;
-  padding: 18px 20px 16px;
-  border: 1px solid rgba(222, 213, 204, .92);
+  width: 246px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 14px;
-  background: rgba(250, 247, 242, .97);
-  box-shadow: 0 24px 60px rgba(30, 22, 22, .2), 0 2px 8px rgba(30, 22, 22, .06), inset 0 1px 0 rgba(255, 255, 255, .8);
+  background: rgba(250, 246, 240, .68);
+  box-shadow: 0 24px 56px rgba(30, 22, 22, .18), 0 2px 8px rgba(30, 22, 22, .05), inset 0 1px 0 rgba(255, 255, 255, .65);
   color: var(--ink);
   opacity: 0;
   visibility: hidden;
@@ -2104,8 +2104,15 @@ h6,
   transform: translateY(-8px) scale(.985);
   transform-origin: top right;
   transition: opacity .22s ease, transform .3s cubic-bezier(.22, 1, .36, 1), visibility .22s;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+  backdrop-filter: blur(22px) saturate(1.18);
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.nav-drawer::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-drawer::before {
@@ -2159,27 +2166,26 @@ h6,
   transform: translateX(2px);
 }
 
-.nav-drawer-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+.nav-drawer-sections {
+  display: flex;
+  flex-direction: column;
 }
 
-.nav-drawer-column {
+.nav-drawer-section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding-right: 14px;
 }
 
-.nav-drawer-column + .nav-drawer-column {
-  padding-right: 0;
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
+.nav-drawer-section + .nav-drawer-section {
+  margin-top: 10px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
 }
 
 .nav-drawer-label {
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   color: var(--accent);
   font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 11px;
@@ -2193,16 +2199,16 @@ h6,
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 6px 0 6px 13px;
+  padding: 4px 0 4px 12px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 500;
   letter-spacing: .04em;
-  line-height: 1.55;
+  line-height: 1.45;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -2251,9 +2257,9 @@ h6,
 }
 
 [data-theme='dark'] .nav-drawer {
-  border-color: #2b2b2b;
-  background: rgba(24, 22, 21, .97);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .04);
+  border-color: rgba(255, 255, 255, .12);
+  background: rgba(22, 20, 19, .68);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .05);
 }
 
 @media (min-width: 769px) {

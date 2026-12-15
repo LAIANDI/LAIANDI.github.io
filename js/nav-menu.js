@@ -80,24 +80,24 @@
   });
   panel.appendChild(searchButton);
 
-  const makeColumn = (labelText, items) => {
-    const column = document.createElement("div");
-    column.className = "nav-drawer-column";
+  const makeSection = (labelText, items) => {
+    const section = document.createElement("div");
+    section.className = "nav-drawer-section";
 
     const label = document.createElement("span");
     label.className = "nav-drawer-label";
     label.textContent = labelText;
-    column.appendChild(label);
+    section.appendChild(label);
 
-    items.forEach(item => column.appendChild(makeLink(item)));
-    return column;
+    items.forEach(item => section.appendChild(makeLink(item)));
+    return section;
   };
 
-  const columns = document.createElement("div");
-  columns.className = "nav-drawer-columns";
-  columns.appendChild(makeColumn("浏览", primary));
-  if (secondary.length) columns.appendChild(makeColumn("更多", secondary));
-  panel.appendChild(columns);
+  const sections = document.createElement("div");
+  sections.className = "nav-drawer-sections";
+  sections.appendChild(makeSection("浏览", primary));
+  if (secondary.length) sections.appendChild(makeSection("更多", secondary));
+  panel.appendChild(sections);
 
   wrap.append(trigger, panel);
   menus.appendChild(wrap);
@@ -112,30 +112,41 @@
   }
 
   let openedByHover = false;
+  let lastPointerType = "mouse";
+
+  trigger.addEventListener("pointerdown", event => {
+    lastPointerType = event.pointerType || "mouse";
+  });
 
   trigger.addEventListener("click", event => {
     event.stopPropagation();
-    if (event.detail === 0 || openedByHover) {
+    if (event.detail === 0) {
+      setOpen(true);
+    } else if (lastPointerType === "mouse" && openedByHover) {
       setOpen(true);
     } else {
       setOpen(!wrap.classList.contains("open"));
     }
   });
 
-  wrap.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") {
-      openedByHover = true;
-      setOpen(true);
-    }
-  });
+  const handleHoverEnter = event => {
+    if (event.type === "pointerenter" && event.pointerType && event.pointerType !== "mouse") return;
+    openedByHover = true;
+    setOpen(true);
+  };
 
-  wrap.addEventListener("pointerleave", event => {
-    if (event.pointerType !== "mouse") return;
+  const handleHoverLeave = event => {
+    if (event.type === "pointerleave" && event.pointerType && event.pointerType !== "mouse") return;
     openedByHover = false;
     const active = document.activeElement;
     const keyboardFocus = wrap.contains(active) && active.matches(":focus-visible");
     if (!keyboardFocus) setOpen(false);
-  });
+  };
+
+  wrap.addEventListener("pointerenter", handleHoverEnter);
+  wrap.addEventListener("mouseenter", handleHoverEnter);
+  wrap.addEventListener("pointerleave", handleHoverLeave);
+  wrap.addEventListener("mouseleave", handleHoverLeave);
 
   wrap.addEventListener("focusin", () => setOpen(true));
   wrap.addEventListener("focusout", event => {
