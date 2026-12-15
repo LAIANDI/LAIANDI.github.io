@@ -639,6 +639,10 @@ body {
   filter: saturate(.55);
 }
 
+#web_bg.bg-animation {
+  animation: none !important;
+}
+
 /* Hero */
 #page-header.full_page {
   background-color: var(--paper);
