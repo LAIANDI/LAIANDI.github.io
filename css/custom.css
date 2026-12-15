@@ -1169,3 +1169,215 @@ h6,
     aspect-ratio: 16 / 9;
   }
 }
+
+
+/* ===== Editorial v2 ===== */
+#page-header.full_page {
+  background-color: var(--paper) !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-size: 58% 100% !important;
+}
+
+#page-header.full_page:not(.not-top-img)::before {
+  background: transparent !important;
+}
+
+#page-header.full_page::after {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 42%;
+  width: 1px;
+  height: auto;
+  background: var(--line) !important;
+  content: "";
+}
+
+#page-header.full_page #site-info {
+  top: 50%;
+  left: 0;
+  width: 42%;
+  max-width: none;
+  padding: 0 40px 0 max(24px, calc((100vw - 1200px) / 2 + 15px));
+  transform: translateY(-50%);
+}
+
+#page-header.full_page #site-info::before {
+  color: var(--accent);
+}
+
+#page-header.full_page #site-title {
+  color: var(--ink);
+  font-size: clamp(40px, 5vw, 72px);
+  text-shadow: none;
+}
+
+#page-header.full_page #site-info::after {
+  color: var(--muted);
+  text-shadow: none;
+}
+
+#page-header.full_page #scroll-down {
+  display: none;
+}
+
+/* Gallery captions */
+.home-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.home-category-card::after {
+  display: none;
+}
+
+.home-category-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.home-category-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 10px 24px rgba(30, 25, 22, .12);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
+}
+
+.home-category-card:hover .home-category-image {
+  box-shadow: 0 14px 30px rgba(30, 25, 22, .18);
+  transform: scale(1.015);
+}
+
+.home-category-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.home-category-index {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.home-category-name {
+  color: var(--ink) !important;
+  font-size: 20px;
+  letter-spacing: .04em;
+  text-shadow: none;
+}
+
+.home-category-count {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Footer and sidebar cleanup */
+#aside-content .card-announcement {
+  display: none !important;
+}
+
+#footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper) !important;
+  background-image: none !important;
+}
+
+#footer::before {
+  display: none !important;
+}
+
+#footer,
+#footer .footer-copyright,
+#footer .footer-copyright a,
+#footer .framework-info,
+#footer .framework-info a {
+  color: var(--muted) !important;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page {
+    background-position: center bottom !important;
+    background-size: 100% 54% !important;
+  }
+
+  #page-header.full_page::after {
+    display: none;
+  }
+
+  #page-header.full_page #site-info {
+    top: 8%;
+    width: 100%;
+    padding: 0 24px;
+    transform: none;
+  }
+
+  #page-header.full_page #site-title {
+    color: var(--ink);
+    font-size: clamp(40px, 12vw, 54px);
+    text-shadow: none;
+  }
+
+  #page-header.full_page #site-info::before {
+    color: var(--accent);
+  }
+
+  #page-header.full_page #site-info::after {
+    color: var(--muted);
+    text-shadow: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-category-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
+/* Editorial v2 nav on paper panel */
+#page-header.full_page #nav {
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 243, 238, .96) !important;
+  backdrop-filter: blur(6px);
+}
+
+#page-header.full_page #nav .site-page,
+#page-header.full_page #nav .site-name,
+#page-header.full_page #nav .nav-site-title,
+#page-header.full_page #nav i {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+#page-header.full_page #nav .site-page:hover {
+  color: var(--accent) !important;
+}
+
+#page-header.full_page #nav .site-page::after {
+  background-color: var(--accent) !important;
+}
