@@ -2569,3 +2569,107 @@ h6,
     font-size: 16px;
   }
 }
+
+/* ===== Category page hero ===== */
+#page-header.category-hero {
+  height: clamp(400px, 35vw, 480px);
+  background-position: center center;
+  background-size: cover;
+}
+
+#page-header.category-hero::before {
+  background:
+    linear-gradient(90deg, rgba(24, 18, 20, .66) 0%, rgba(24, 18, 20, .42) 42%, rgba(24, 18, 20, .08) 78%, transparent 100%),
+    linear-gradient(180deg, rgba(24, 18, 20, .22) 0%, transparent 30%, rgba(24, 18, 20, .22) 100%) !important;
+}
+
+#page-header.category-hero #page-site-info {
+  top: auto;
+  bottom: clamp(40px, 5vw, 64px);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: none;
+  padding: 0 24px 0 max(24px, calc((100vw - 1200px) / 2 + 15px));
+  text-align: left;
+  transform: none;
+}
+
+.category-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, .78);
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(20, 15, 15, .2);
+}
+
+.category-hero-eyebrow::before {
+  width: 26px;
+  height: 1px;
+  background: rgba(255, 255, 255, .65);
+  content: "";
+}
+
+#page-header.category-hero #site-title {
+  margin: 0;
+  color: #fff;
+  font-family: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  font-size: clamp(52px, 6vw, 84px);
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.05;
+  text-align: left;
+  text-shadow: 0 4px 22px rgba(20, 15, 15, .28);
+}
+
+.category-hero-desc {
+  margin: 14px 0 0;
+  max-width: 620px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 14px;
+  letter-spacing: .05em;
+  line-height: 1.75;
+  text-shadow: 0 1px 8px rgba(20, 15, 15, .25);
+}
+
+@media (max-width: 768px) {
+  #page-header.category-hero {
+    height: 300px;
+  }
+
+  #page-header.category-hero::before {
+    background:
+      linear-gradient(90deg, rgba(24, 18, 20, .64) 0%, rgba(24, 18, 20, .34) 60%, rgba(24, 18, 20, .12) 100%),
+      linear-gradient(180deg, rgba(24, 18, 20, .25) 0%, transparent 30%, rgba(24, 18, 20, .28) 100%) !important;
+  }
+
+  #page-header.category-hero #page-site-info {
+    bottom: 30px;
+    padding: 0 22px;
+  }
+
+  .category-hero-eyebrow {
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: .2em;
+  }
+
+  #page-header.category-hero #site-title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .category-hero-desc {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+}
