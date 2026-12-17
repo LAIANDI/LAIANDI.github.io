@@ -73,7 +73,7 @@
     if (!items.length) return;
 
     const hrefOf = item => item.querySelector(".article-title")?.getAttribute("href") || "";
-    const pinnedSlugs = ["cve-2021-3156", "adctf2026-pwn-authoring"];
+    const pinnedSlugs = ["cve-2021-3156", "adctf2026-pwn-authoring", "cve-2022-0847"];
     const featured = items.filter(item => item.querySelector(".article-title .sticky"));
     const ordered = [...featured].sort((a, b) => {
       const aIndex = pinnedSlugs.findIndex(slug => hrefOf(a).includes(slug));
