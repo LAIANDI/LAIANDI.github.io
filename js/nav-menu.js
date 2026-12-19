@@ -34,6 +34,32 @@
     return target === "/" ? currentPath === "/" : currentPath === target || currentPath.startsWith(`${target}/`);
   };
 
+  const inlineLabels = ["归档", "标签", "分类", "关于"];
+  const allItems = [...primary, ...secondary];
+  const inlineItems = inlineLabels
+    .map(label => allItems.find(item => item.text === label))
+    .filter(Boolean);
+
+  if (inlineItems.length) {
+    const inline = document.createElement("nav");
+    inline.className = "nav-inline";
+    inline.setAttribute("aria-label", "主要导航");
+
+    inlineItems.forEach(item => {
+      const link = document.createElement("a");
+      link.className = "site-page nav-inline-link";
+      link.href = item.href;
+      link.textContent = item.text;
+      if (isActive(item.href)) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      }
+      inline.appendChild(link);
+    });
+
+    menus.insertBefore(inline, menus.firstChild);
+  }
+
   const wrap = document.createElement("div");
   wrap.className = "nav-drawer-wrap";
 

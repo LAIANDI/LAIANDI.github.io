@@ -70,7 +70,7 @@
 
   const buildFeatured = recent => {
     const items = Array.from(recent.querySelectorAll(".recent-post-item"));
-    if (!items.length) return;
+    if (!items.length) return [];
 
     const hrefOf = item => item.querySelector(".article-title")?.getAttribute("href") || "";
     const pinnedSlugs = ["cve-2021-3156", "adctf2026-pwn-authoring", "cve-2022-0847"];
@@ -116,6 +116,38 @@
 
     document.getElementById("pagination")?.remove();
     recent.classList.add("home-featured");
+    return chosen;
+  };
+
+  const buildHeroFeature = item => {
+    const siteInfo = document.querySelector("#page-header.full_page #site-info");
+    if (!siteInfo) return;
+    siteInfo.querySelector(".hero-feature")?.remove();
+
+    const titleLink = item?.querySelector(".article-title");
+    const href = titleLink?.getAttribute("href");
+    const title = titleLink?.getAttribute("title")?.trim();
+    if (!href || !title) return;
+
+    const link = document.createElement("a");
+    link.className = "hero-feature";
+    link.href = href;
+
+    const label = document.createElement("span");
+    label.className = "hero-feature-label";
+    label.textContent = "置顶精选";
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "hero-feature-title";
+    titleEl.textContent = title;
+
+    const arrow = document.createElement("span");
+    arrow.className = "hero-feature-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+
+    link.append(label, titleEl, arrow);
+    siteInfo.appendChild(link);
   };
 
   const buildChangelog = recent => {
@@ -125,7 +157,7 @@
     fetch("/changelog.json", { cache: "no-store" })
       .then(response => (response.ok ? response.json() : null))
       .then(data => {
-        const entries = Array.isArray(data && data.entries) ? data.entries.slice(0, 4) : [];
+        const entries = Array.isArray(data && data.entries) ? data.entries.slice(0, 2) : [];
         if (!entries.length) return;
 
         const section = document.createElement("section");
@@ -192,12 +224,14 @@
 
   const init = () => {
     const isHome = location.pathname === "/" || location.pathname === "/index.html";
+    document.body.classList.toggle("is-home", isHome);
     const recent = document.getElementById("recent-posts");
     if (!isHome || !recent || recent.querySelector(".home-categories")) return;
 
     const categoryList = document.getElementById("aside-cat-list");
     if (categoryList) buildCategories(recent, categoryList);
-    buildFeatured(recent);
+    const featured = buildFeatured(recent);
+    buildHeroFeature(featured[0]);
     buildChangelog(recent);
     document.querySelector("#aside-content .card-categories")?.remove();
   };
