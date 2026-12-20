@@ -3049,15 +3049,81 @@ body {
 @media (min-width: 1100px) {
   .is-home #content-inner.layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 284px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
-    column-gap: 28px;
+    column-gap: 30px;
   }
 
   .is-home #aside-content {
     position: sticky;
     top: 92px;
     align-self: start;
+  }
+
+  .is-home #aside-content .card-info {
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .is-home #aside-content .card-info::before {
+    margin-bottom: 3px;
+    font-size: 10.5px;
+  }
+
+  .is-home #aside-content .card-info .avatar-img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .is-home #aside-content .card-info .author-info-name {
+    font-size: 26px;
+    line-height: 1.28;
+    letter-spacing: .115em;
+  }
+
+  .is-home #aside-content .card-info .author-info-description {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.85;
+    letter-spacing: .012em;
+  }
+
+  .is-home #aside-content .card-info .site-data {
+    margin-top: 18px;
+  }
+
+  .is-home #aside-content .card-info .site-data > a {
+    gap: 7px;
+  }
+
+  .is-home #aside-content .card-info .site-data > a + a::before {
+    margin-right: 10px;
+    font-size: 14px;
+  }
+
+  .is-home #aside-content .card-info .site-data .length-num {
+    font-size: 21px;
+  }
+
+  .is-home #aside-content .card-info .site-data .headline {
+    font-size: 12.5px;
+    letter-spacing: .07em;
+  }
+
+  .is-home #aside-content .card-info #card-info-btn {
+    gap: 8px;
+    margin-top: 18px !important;
+    padding-bottom: 5px;
+    font-size: 14px;
+    letter-spacing: .07em;
+  }
+
+  .is-home #aside-content .card-info #card-info-btn i {
+    font-size: 15px;
+  }
+
+  .is-home #aside-content .card-info #card-info-btn::after {
+    font-size: 12.5px;
   }
 
   html.hide-aside .is-home #content-inner.layout {
