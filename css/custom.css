@@ -4150,18 +4150,649 @@ body {
   }
 }
 
+/* ===== Editorial v8: one paper, every page ===== */
+/* The grid already reserves the main column; let each template use all of it. */
+#body-wrap.page #content-inner.layout {
+  align-items: flex-start !important;
+}
+
+#body-wrap.page #content-inner.layout > :not(#aside-content) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* Archives and ordinary pages share the homepage's warm, unshadowed paper. */
+#body-wrap.page #page:not(.nc):not(:has(.recommend-page)),
+#body-wrap.page #archive,
+#body-wrap.page #tag {
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+/* Cardless pages (the microblog feed) sit directly on the page ground. */
+#body-wrap.page #page.nc {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Categories — a calm two-column index instead of a bulleted list. */
+#body-wrap.page #page > .category-lists {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#body-wrap.page .category-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+#body-wrap.page .category-list .category-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 15px 0 !important;
+  border-bottom: 1px solid var(--line);
+  list-style: none !important;
+}
+
+#body-wrap.page .category-list .category-list-item::before {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 0 5px;
+  width: 5px;
+  height: 5px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .78;
+  content: "";
+}
+
+#body-wrap.page .category-list .category-list-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .025em;
+  text-decoration: none !important;
+  transition: color .2s ease, transform .2s ease;
+}
+
+#body-wrap.page .category-list .category-list-item:hover .category-list-link {
+  color: var(--accent) !important;
+  transform: translateX(3px);
+}
+
+#body-wrap.page .category-list .category-list-count {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .06em;
+}
+
+#body-wrap.page .category-list .category-list-count::before {
+  margin-right: 4px;
+  color: var(--line-strong);
+  content: "/";
+}
+
+#body-wrap.page .category-list .category-list-count::after {
+  content: none !important;
+}
+
+/* Tags — a single-ink keyword index, neutralising the theme's inline rainbow colours. */
+#body-wrap.page #page > .tag-cloud-list {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start !important;
+  gap: 7px 28px;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+#body-wrap.page .tag-cloud-list a {
+  display: inline-block;
+  margin: 0 !important;
+  padding: 6px 0 5px !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  letter-spacing: .025em;
+  text-decoration: none !important;
+  transform: none !important;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+#body-wrap.page .tag-cloud-list a::before {
+  position: static !important;
+  display: inline !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin-right: 2px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: .72em;
+  font-weight: 500;
+  vertical-align: .08em;
+  content: "#";
+}
+
+#body-wrap.page .tag-cloud-list a:hover {
+  border-bottom-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: none !important;
+}
+
+/* Microblog — flat journal leaves, matching the home feed rather than floating shadows. */
+#body-wrap.page .shuoshuo-item {
+  position: relative;
+  margin: 0 0 16px !important;
+  padding: 28px 30px 24px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  color: var(--body) !important;
+  box-shadow: none !important;
+}
+
+#body-wrap.page .shuoshuo-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+
+#body-wrap.page .shuoshuo-author {
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 17px !important;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .025em;
+}
+
+#body-wrap.page .shuoshuo-date {
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  line-height: 1.6;
+  letter-spacing: .04em;
+}
+
+#body-wrap.page .shuoshuo-content {
+  padding: 17px 0 11px !important;
+  color: var(--body) !important;
+  font-family: var(--font-sans);
+  font-size: 16.5px !important;
+  line-height: 1.9 !important;
+  letter-spacing: .01em;
+}
+
+#body-wrap.page .shuoshuo-content a {
+  color: var(--accent) !important;
+}
+
+#body-wrap.page .shuoshuo-tag {
+  display: inline-block;
+  margin: 0 7px 5px 0 !important;
+  padding: 2px 10px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  letter-spacing: .03em;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+#body-wrap.page .shuoshuo-tag:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+#body-wrap.page .shuoshuo-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 24px 0 0 !important;
+  padding: 22px 0 4px !important;
+  border-top: 1px solid var(--line);
+  color: var(--muted) !important;
+}
+
+#body-wrap.page .shuoshuo-navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+#body-wrap.page .shuoshuo-navigation button:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+#body-wrap.page .shuoshuo-navigation button:disabled {
+  cursor: not-allowed;
+  opacity: .38;
+}
+
+#body-wrap.page .shuoshuo-page-info {
+  margin: 0 2px 0 4px;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 13px !important;
+  line-height: 1.6;
+  letter-spacing: .03em;
+}
+
+#body-wrap.page .shuoshuo-page-input {
+  width: 64px !important;
+  height: 36px !important;
+  margin: 0 2px 0 0 !important;
+  padding: 0 8px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans);
+  font-size: 13px !important;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#body-wrap.page .shuoshuo-page-input:focus {
+  border-color: var(--accent) !important;
+  outline: none;
+}
+
+/* Friends — neutral outlined tiles so names lead and logos support. */
+#body-wrap.page .flink h2 {
+  margin: 0 !important;
+  padding: 0 0 16px !important;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 27px !important;
+  font-weight: 600 !important;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+
+#body-wrap.page .flink h2:not(:first-child) {
+  margin-top: 38px !important;
+}
+
+#body-wrap.page .flink-desc {
+  margin: 16px 0 26px !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 14.5px !important;
+  line-height: 1.85 !important;
+  letter-spacing: .015em;
+}
+
+#body-wrap.page .flink-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#body-wrap.page .flink-list-item {
+  display: block !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+#body-wrap.page .flink-list-item:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  box-shadow: none !important;
+  transform: translateY(-2px);
+}
+
+#body-wrap.page .flink-list-item a {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  width: 100%;
+  height: auto !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+
+#body-wrap.page .flink-item-icon {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 8px !important;
+  background: var(--accent-soft);
+}
+
+#body-wrap.page .flink-item-icon img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+#body-wrap.page .flink-item-name {
+  grid-column: 2;
+  display: block !important;
+  align-self: end;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  letter-spacing: .015em;
+  text-align: left !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+
+#body-wrap.page .flink-item-desc {
+  grid-column: 2;
+  display: block !important;
+  align-self: start;
+  height: auto !important;
+  max-height: none !important;
+  margin: 3px 0 0 !important;
+  padding: 0 !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12.5px !important;
+  font-weight: 400;
+  line-height: 1.65 !important;
+  letter-spacing: .015em;
+  text-align: left !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+
+#body-wrap.page .flink-list-item:hover .flink-item-name {
+  color: var(--accent) !important;
+}
+
+/* Recommendation page — keep it open and airy, but bring its cards back to the same palette. */
+#body-wrap.page .recommend-item {
+  gap: 28px;
+  padding: 16px;
+  border-color: var(--line) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  transition: border-color .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+#body-wrap.page .recommend-item:hover {
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+  transform: translateY(-2px);
+}
+
+#body-wrap.page .recommend-item-cover-wrap {
+  border-radius: 8px !important;
+  background: var(--accent-soft) !important;
+  box-shadow: none !important;
+}
+
+#body-wrap.page .recommend-item-cat {
+  gap: 6px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.6;
+  letter-spacing: .12em;
+}
+
+#body-wrap.page .recommend-item-date {
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12.5px !important;
+  letter-spacing: .03em;
+}
+
+#body-wrap.page .recommend-item-title {
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 1.55vw, 23px) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .012em;
+}
+
+#body-wrap.page .recommend-item:hover .recommend-item-title {
+  color: var(--ink) !important;
+}
+
+#body-wrap.page .recommend-item-desc {
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+  letter-spacing: .01em;
+}
+
+#body-wrap.page .recommend-tag {
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12px !important;
+}
+
+#body-wrap.page .recommend-item-watermark {
+  color: var(--accent);
+  opacity: .06;
+}
+
+@media (max-width: 639px) {
+  #body-wrap.page .category-list,
+  #body-wrap.page .flink-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #body-wrap.page .category-list {
+    column-gap: 0;
+  }
+
+  #body-wrap.page .shuoshuo-item {
+    padding: 23px 22px 21px !important;
+  }
+
+  #body-wrap.page .shuoshuo-content {
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+  }
+
+  #body-wrap.page .shuoshuo-navigation {
+    flex-wrap: wrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-feature-arrow,
   #post .post-copy-link,
   #post #pagination.pagination-post .pagination-related,
   #body-wrap.post #aside-content #card-toc .toc-content .toc-link,
   #body-wrap #aside-content .card-info #card-info-btn,
-  #body-wrap #aside-content .card-info #card-info-btn::after {
+  #body-wrap #aside-content .card-info #card-info-btn::after,
+  #body-wrap.page .category-list .category-list-link,
+  #body-wrap.page .tag-cloud-list a,
+  #body-wrap.page .shuoshuo-tag,
+  #body-wrap.page .shuoshuo-navigation button,
+  #body-wrap.page .flink-list-item,
+  #body-wrap.page .recommend-item {
     transition: none !important;
   }
 
   #post #pagination.pagination-post .pagination-related:hover,
-  #body-wrap #aside-content .card-info #card-info-btn:hover::after {
+  #body-wrap #aside-content .card-info #card-info-btn:hover::after,
+  #body-wrap.page .category-list .category-list-item:hover .category-list-link,
+  #body-wrap.page .flink-list-item:hover,
+  #body-wrap.page .recommend-item:hover {
     transform: none;
+  }
+}
+
+/* ===== Editorial v9: keep the central canvas whole ===== */
+/*
+ * The words and the gallery never share their width with the author rail.
+ * Up to 1899px the author is a quiet horizontal byline above the column.
+ * On wider screens the theme's original canvas (1170px, and wider on very
+ * large displays) stays exactly where it was; the author moves into the
+ * still-empty outer margin to its right. The canvas itself is never resized.
+ */
+@media (min-width: 1200px) and (max-width: 1899px) {
+  #body-wrap.page #content-inner.layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  #body-wrap.page #aside-content {
+    order: -1;
+    position: static;
+    width: 100% !important;
+    margin: 0 0 24px !important;
+  }
+
+  #body-wrap.page #aside-content .card-info {
+    grid-template-columns: 68px max-content minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar label bio button"
+      "avatar name bio button"
+      ". stats stats button";
+    column-gap: 18px;
+    padding: 20px 0 21px;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
+  }
+
+  #body-wrap.page #aside-content .card-info .author-info-description {
+    align-self: center;
+    margin-top: 0;
+    line-height: 1.75;
+  }
+
+  #body-wrap.page #aside-content .card-info .site-data {
+    margin-top: 8px;
+  }
+
+  #body-wrap.page #aside-content .card-info #card-info-btn {
+    align-self: center;
+    justify-self: end;
+    margin-top: 0 !important;
+  }
+}
+
+@media (min-width: 1900px) {
+  #body-wrap.page {
+    --page-author-width: clamp(320px, calc((100vw - 1170px) / 2 - 44px), 352px);
+    --page-author-gap: max(22px, calc((100vw - 1170px) / 4 - 176px));
+  }
+
+  #body-wrap.page #content-inner.layout {
+    display: grid;
+    grid-template-columns: 100% var(--page-author-width);
+    column-gap: var(--page-author-gap);
+    align-items: start;
+    justify-content: start;
+  }
+
+  #body-wrap.page #aside-content {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 2000px) {
+  #body-wrap.page {
+    /* Above 2000px the original canvas uses 60vw; centre the author in the
+       remaining right-hand margin instead of pushing it toward the edge. */
+    --page-author-gap: max(22px, calc(10vw - 168.5px));
   }
 }
