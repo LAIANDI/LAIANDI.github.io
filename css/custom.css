@@ -4788,4 +4788,9 @@ body {
     width: 100% !important;
     margin: 0 !important;
   }
+
+  /* Nudge the rail into the right-hand whitespace, without moving the column. */
+  #body-wrap.page #aside-content .card-info {
+    transform: translateX(32px);
+  }
 }
