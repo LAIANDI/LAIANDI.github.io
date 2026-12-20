@@ -4715,13 +4715,12 @@ body {
   }
 }
 
-/* ===== Editorial v9: a measured canvas, with the author alongside ===== */
+/* ===== Editorial v12: a compact, centred reading canvas ===== */
 /*
- * The gallery keeps a measured, readable width instead of stretching to
- * fill an ultrawide display. Below 1900px it keeps the original canvas and
- * the author becomes a quiet horizontal byline above it. From 1900px up,
- * the whole composition is centred as one piece: a 1280px gallery followed
- * by the 352px author rail. Neither column takes width away from the other.
+ * Wide screens do not stretch the homepage. The reading column is capped
+ * and the complete composition (column + author rail) is centred as one.
+ * Up to 1899px the existing layout is untouched, with the author as a
+ * horizontal byline above the column on narrower screens.
  */
 @media (min-width: 1200px) and (max-width: 1899px) {
   #body-wrap.page #content-inner.layout {
@@ -4768,7 +4767,7 @@ body {
 
 @media (min-width: 1900px) {
   #body-wrap.page #content-inner.layout {
-    width: 1688px !important;
+    width: 1480px !important;
     max-width: none !important;
     min-width: 0 !important;
     margin-right: auto !important;
@@ -4776,9 +4775,10 @@ body {
     padding-right: 0 !important;
     padding-left: 0 !important;
     display: grid;
-    grid-template-columns: minmax(0, 1280px) 352px;
-    column-gap: 56px;
+    grid-template-columns: minmax(0, 1080px) 352px;
+    column-gap: 48px;
     align-items: start;
+    justify-content: center;
   }
 
   #body-wrap.page #aside-content {
