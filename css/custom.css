@@ -4715,13 +4715,13 @@ body {
   }
 }
 
-/* ===== Editorial v9: keep the central canvas whole ===== */
+/* ===== Editorial v9: a measured canvas, with the author alongside ===== */
 /*
- * The words and the gallery never share their width with the author rail.
- * Up to 1899px the author is a quiet horizontal byline above the column.
- * On wider screens the theme's original canvas (1170px, and wider on very
- * large displays) stays exactly where it was; the author moves into the
- * still-empty outer margin to its right. The canvas itself is never resized.
+ * The gallery keeps a measured, readable width instead of stretching to
+ * fill an ultrawide display. Below 1900px it keeps the original canvas and
+ * the author becomes a quiet horizontal byline above it. From 1900px up,
+ * the whole composition is centred as one piece: a 1280px gallery followed
+ * by the 352px author rail. Neither column takes width away from the other.
  */
 @media (min-width: 1200px) and (max-width: 1899px) {
   #body-wrap.page #content-inner.layout {
@@ -4767,17 +4767,18 @@ body {
 }
 
 @media (min-width: 1900px) {
-  #body-wrap.page {
-    --page-author-width: clamp(320px, calc((100vw - 1170px) / 2 - 44px), 352px);
-    --page-author-gap: max(22px, calc((100vw - 1170px) / 4 - 176px));
-  }
-
   #body-wrap.page #content-inner.layout {
+    width: 1688px !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
     display: grid;
-    grid-template-columns: 100% var(--page-author-width);
-    column-gap: var(--page-author-gap);
+    grid-template-columns: minmax(0, 1280px) 352px;
+    column-gap: 56px;
     align-items: start;
-    justify-content: start;
   }
 
   #body-wrap.page #aside-content {
@@ -4786,13 +4787,5 @@ body {
     align-self: start;
     width: 100% !important;
     margin: 0 !important;
-  }
-}
-
-@media (min-width: 2000px) {
-  #body-wrap.page {
-    /* Above 2000px the original canvas uses 60vw; centre the author in the
-       remaining right-hand margin instead of pushing it toward the edge. */
-    --page-author-gap: max(22px, calc(10vw - 168.5px));
   }
 }
