@@ -1,6 +1,6 @@
 (() => {
   const PLAYLIST_URL = "/music/playlist.json";
-  const STORAGE_KEY = "lad-blog-music-enabled";
+  const STORAGE_KEY = "lad-blog-music-enabled-v3";
   const audio = new Audio();
   audio.preload = "metadata";
   audio.volume = 0.45;
@@ -10,6 +10,7 @@
   let button = null;
   let hasSource = false;
   let resumeHandler = null;
+  let enabled = true;
 
   const remember = value => {
     try {
@@ -25,12 +26,29 @@
     }
   };
 
+  enabled = recall() !== "0";
+
+  const trackLabel = () => {
+    const track = tracks[current];
+    return track ? [track.title, track.artist].filter(Boolean).join(" - ") : "";
+  };
+
   const updateButton = () => {
     if (!button) return;
     const playing = !audio.paused && !audio.ended;
+    const pending = enabled && resumeHandler !== null;
     button.classList.toggle("playing", playing);
-    button.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
-    button.setAttribute("aria-pressed", String(playing));
+    button.classList.toggle("enabled", enabled && !pending);
+    button.classList.toggle("pending", pending);
+    button.setAttribute(
+      "aria-label",
+      pending ? "播放背景音乐" : enabled ? "关闭背景音乐" : "开启背景音乐"
+    );
+    button.setAttribute("aria-pressed", String(enabled && !pending));
+    button.title = [
+      trackLabel(),
+      pending || !enabled ? "点击播放背景音乐" : "点击关闭背景音乐"
+    ].filter(Boolean).join(" · ");
   };
 
   const stopResumeHandler = () => {
@@ -38,6 +56,7 @@
     window.removeEventListener("pointerdown", resumeHandler);
     window.removeEventListener("keydown", resumeHandler);
     resumeHandler = null;
+    updateButton();
   };
 
   const attachTrack = () => {
@@ -45,31 +64,38 @@
     const track = tracks[current];
     audio.src = track.src;
     hasSource = true;
-    if (button) {
-      button.title = [track.title, track.artist].filter(Boolean).join(" - ");
-    }
+    updateButton();
   };
 
   const tryPlay = (rememberState = true) => {
+    if (!enabled) return Promise.resolve(false);
     if (!hasSource) attachTrack();
     return audio
       .play()
       .then(() => {
+        if (!enabled) {
+          audio.pause();
+          updateButton();
+          return false;
+        }
         stopResumeHandler();
         if (rememberState) remember("1");
         updateButton();
         return true;
       })
-      .catch(() => false);
+      .catch(() => {
+        updateButton();
+        return false;
+      });
   };
 
   const playTrack = () => {
     attachTrack();
-    tryPlay();
+    return tryPlay();
   };
 
   const resumeAfterGesture = () => {
-    if (resumeHandler) return;
+    if (resumeHandler || !enabled) return;
     resumeHandler = event => {
       if (
         event.target instanceof Element &&
@@ -78,21 +104,31 @@
         return;
       }
       stopResumeHandler();
-      tryPlay(true);
+      playTrack().then(played => {
+        if (!played && enabled) resumeAfterGesture();
+      });
     };
     window.addEventListener("pointerdown", resumeHandler);
     window.addEventListener("keydown", resumeHandler);
+    updateButton();
   };
 
   const toggle = () => {
     if (!tracks.length) return;
-    if (audio.paused) {
-      if (hasSource) tryPlay();
-      else playTrack();
-    } else {
-      audio.pause();
+    if (enabled && !resumeHandler) {
+      enabled = false;
+      stopResumeHandler();
       remember("0");
+      audio.pause();
+      updateButton();
+      return;
     }
+    enabled = true;
+    stopResumeHandler();
+    updateButton();
+    playTrack().then(played => {
+      if (!played && enabled) resumeAfterGesture();
+    });
   };
 
   const resolveTrack = async track => {
@@ -121,9 +157,6 @@
       button.className = "music-toggle";
       button.type = "button";
       button.innerHTML = '<span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
-      button.title = [tracks[0].title, tracks[0].artist].filter(Boolean).join(" - ");
-      button.setAttribute("aria-label", "播放背景音乐");
-      button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", toggle);
       document.body.appendChild(button);
 
@@ -132,7 +165,9 @@
       audio.addEventListener("ended", () => {
         if (tracks.length <= 1) return;
         current = (current + 1) % tracks.length;
-        playTrack();
+        playTrack().then(played => {
+          if (!played && enabled) resumeAfterGesture();
+        });
       });
       audio.addEventListener("error", () => {
         if (button) {
@@ -146,11 +181,24 @@
         audio.loop = true;
       }
 
-      if (recall() === "1") {
+      updateButton();
+
+      if (enabled) {
         attachTrack();
         tryPlay(false).then(played => {
-          if (!played) resumeAfterGesture();
+          if (!played && enabled) resumeAfterGesture();
         });
+      }
+
+      const tryWeChat = () => {
+        if (!enabled || !audio.paused) return;
+        tryPlay(false).then(played => {
+          if (!played && enabled) resumeAfterGesture();
+        });
+      };
+      document.addEventListener("WeixinJSBridgeReady", tryWeChat, false);
+      if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+        window.WeixinJSBridge.invoke("getNetworkType", {}, tryWeChat);
       }
     })
     .catch(() => {});
